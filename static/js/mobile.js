@@ -33,6 +33,9 @@
     if (local && !local.cloudConfigured) NOT_ON_PHONE.add("sync");
     // Only where this phone can actually show them (Android, or the iPhone Home Screen app).
     if (local && !local.notifications) NOT_ON_PHONE.add("notifications");
+    // In the browser too: plain iPhone Safari has no notifications at all (the Home Screen app does),
+    // and a section whose only line is "This browser can't show notifications" is clutter.
+    if (!local && !("Notification" in window)) NOT_ON_PHONE.add("notifications");
 
     const onPhone = (id) => Boolean(id) && !NOT_ON_PHONE.has(id) && Boolean(document.getElementById(id));
 

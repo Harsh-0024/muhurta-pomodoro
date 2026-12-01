@@ -1164,3 +1164,7 @@ month and time-of-day charts), Timer and Settings (stepper).
 ## design/empty-chart-label-pill
 - What: on an empty Dashboard, the Weekday, Month and Time-of-day charts print "No focus yet" across their grey tracks, and the tracks ran straight through the words. The label now sits on a small pill (menu background, hairline border) in the middle of the chart, in both themes.
 - Checked on the iPhone (empty Dashboard). JS and Python tests pass.
+
+## fix/hide-notifications-when-unsupported
+- What: in plain iPhone Safari the phone Settings list still offered Notifications, and opening it showed only "This browser can't show notifications". The list already hid it in the app when the phone can't notify; it now also hides it in a browser with no notifications at all. The iPhone Home Screen app (which has them) and Android still list it.
+- Checked on the iPhone (Safari: Settings list without Notifications). JS and Python tests pass.
