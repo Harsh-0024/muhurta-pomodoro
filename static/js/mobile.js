@@ -9,7 +9,8 @@
     rhythm: "Starting level, daily goal, auto-start",
     timer: "What the Timer does at zero",
     sound: "Bells, volume, minute pulse",
-    appearance: "Light, dark or follow the phone",
+    // In the order the page lists them (Dark, Light, System), naming System as the page does.
+    appearance: "Dark, light or System (follows the phone)",
     notifications: "Alerts when a block ends",
     combinations: "Your own focus and rest lengths",
     history: "Fix or add past sessions",

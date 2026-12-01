@@ -1138,3 +1138,10 @@ month and time-of-day charts), Timer and Settings (stepper).
 - Consistency now reads "—" too until there is an active day; its note ("No focus yet in 2026") is unchanged
   (static/js/dashboard.js). With active days it is the same as before.
 - Checked on the iPhone at 192.168.29.209:8141 with a fresh, empty data folder.
+
+## design/appearance-note-matches
+- On the phone, the Settings list described Appearance as "Light, dark or follow the phone", while the page it
+  opens lists Dark, Light, System, and calls the third one "System".
+- The note now reads "Dark, light or System (follows the phone)": the page's order and its word for the choice
+  (static/js/mobile.js SECTION_NOTES).
+- Checked on the iPhone at 192.168.29.209:8141/settings.
