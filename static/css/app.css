@@ -407,6 +407,15 @@ body[data-theme="light"] .ambient {
   color: rgba(26, 18, 8, 0.66);
 }
 
+.level-legend {
+  padding: 0.35rem 0.75rem 0.2rem;
+  color: var(--muted);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: right;
+}
+
 .level-meta {
   color: var(--muted);
   font-size: 0.68rem;
