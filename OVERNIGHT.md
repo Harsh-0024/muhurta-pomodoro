@@ -1172,3 +1172,7 @@ month and time-of-day charts), Timer and Settings (stepper).
 ## design/level-focus-share-label
 - What: in Settings' level picker and on each Combination, two tiles both said "focus": "24 focus" (minutes) and "76.2% focus" (the cycle's share in focus). The share now reads "76% in focus", a whole percent (the decimal was more precision than choosing a level needs; the sentences that mention it round too).
 - Checked on the iPhone (Settings > Rhythm, Default level picker). JS and Python tests pass.
+
+## design/focus-share-wording
+- What: Combinations' example sentence and the live line under the fields still said "77% focus" after the tiles became "76% in focus". Both now say "in focus", so the share reads the same everywhere.
+- Checked on the iPhone (Combinations: "one cycle is 2h 10m, 77% in focus"). JS and Python tests pass.
