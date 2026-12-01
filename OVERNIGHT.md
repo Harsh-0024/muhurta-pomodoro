@@ -1160,3 +1160,7 @@ month and time-of-day charts), Timer and Settings (stepper).
   above the numbers it explains; each row's numbers also carry a spoken label for screen readers
   (static/js/app.js renderLevelSelect, static/css/app.css .level-legend).
 - Checked on the iPhone at 192.168.29.209:8141 with the menu open.
+
+## design/empty-chart-label-pill
+- What: on an empty Dashboard, the Weekday, Month and Time-of-day charts print "No focus yet" across their grey tracks, and the tracks ran straight through the words. The label now sits on a small pill (menu background, hairline border) in the middle of the chart, in both themes.
+- Checked on the iPhone (empty Dashboard). JS and Python tests pass.
