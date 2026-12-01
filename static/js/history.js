@@ -171,8 +171,9 @@
     const next = extraDays > 0 ? ` <span class="history-next-day">+${extraDays}d</span>` : "";
     const start = formatClock(startMs);
     const end = formatClock(endMs);
-    // A few seconds inside one minute: "12:13 AM", not "12:13 AM – 12:13 AM".
-    if (!extraDays && start === end) return start;
+    // Under a minute shows its start alone: "12:13 AM", not "12:13 AM – 12:13 AM", and a 10s
+    // session that crossed a minute line isn't "11:48 PM – 11:49 PM", which reads as a minute.
+    if (endMs - startMs < 60000 || (!extraDays && start === end)) return start;
     return `${start} – ${end}${next}`;
   }
 

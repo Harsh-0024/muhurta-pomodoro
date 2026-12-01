@@ -1124,3 +1124,10 @@ month and time-of-day charts), Timer and Settings (stepper).
   summaryCardStates and updateToggleCard). With active days it is the same two-view card as before.
 - Checked on the iPhone at 192.168.29.209:8141 with no active day. The two-view case was not seen on the phone
   (this account has no active day); it runs through the same code as before.
+
+## fix/history-short-range
+- A 10-second session that crossed a minute line read "11:48 PM – 11:49 PM" in History, which looks like a minute,
+  and a same-minute one read "12:13 AM – 12:13 AM".
+- Sessions under a minute (or that start and end on the same shown time) now show their start time alone
+  (static/js/history.js formatRange). Longer sessions keep the range.
+- Checked on the iPhone at 192.168.29.209:8141/settings/history: the 10s Focus row reads "11:48 PM".
