@@ -671,7 +671,7 @@
       const ex = Object.fromEntries(LIMITS.map(([id, key]) => [key, Number($(id).placeholder)]));
       if (LIMITS.every(([, key, , max]) => Number.isInteger(ex[key]) && ex[key] >= 1 && ex[key] <= max)) {
         const c = cycleOf(ex);
-        el.innerHTML = `For example, ${ex.work_min} · ${ex.short_rest_min} · ${ex.long_rest_min} min: one cycle is <strong>${formatMinutes(c.total)}</strong>, <strong>${c.ratio}%</strong> focus`;
+        el.innerHTML = `For example, ${ex.work_min} · ${ex.short_rest_min} · ${ex.long_rest_min} min: one cycle is <strong>${formatMinutes(c.total)}</strong>, <strong>${c.ratio}%</strong> in focus`;
         el.classList.remove("is-ready");
         return;
       }
@@ -685,7 +685,7 @@
       return;
     }
     const c = cycleOf(v);
-    el.innerHTML = `One cycle: <strong>${formatMinutes(c.total)}</strong> · ${formatMinutes(c.work)} focus, ${formatMinutes(c.rest)} rest · <strong>${c.ratio}%</strong> focus`;
+    el.innerHTML = `One cycle: <strong>${formatMinutes(c.total)}</strong> · ${formatMinutes(c.work)} focus, ${formatMinutes(c.rest)} rest · <strong>${c.ratio}%</strong> in focus`;
     el.classList.add("is-ready");
   }
 
