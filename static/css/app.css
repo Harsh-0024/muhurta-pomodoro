@@ -23,7 +23,8 @@
   --menu-bg-strong: rgba(12, 11, 9, 0.98);
   --quote-ink: rgba(250, 247, 239, 0.78);
   --quote-muted: rgba(250, 247, 239, 0.5);
-  --ring-track: rgba(255, 255, 255, 0.06);
+  /* 0.06 all but vanished on a phone: the idle Timer and Rhythm read as a number with no ring. */
+  --ring-track: rgba(255, 255, 255, 0.1);
   --danger-ink: #f0d0d0;
   --danger-bg: rgba(80, 20, 20, 0.35);
   --danger-line: rgba(255, 120, 120, 0.25);

@@ -1145,3 +1145,10 @@ month and time-of-day charts), Timer and Settings (stepper).
 - The note now reads "Dark, light or System (follows the phone)": the page's order and its word for the choice
   (static/js/mobile.js SECTION_NOTES).
 - Checked on the iPhone at 192.168.29.209:8141/settings.
+
+## design/ring-track-visible
+- In the dark theme the Timer and Rhythm ring track was 6% white: on a phone it all but vanished, so an idle
+  Timer read as a bare number, while Flow's resting ring (deliberately faint, but brighter) showed clearly.
+- The dark --ring-track is now 10% white (static/css/app.css). Still quiet; the gold progress stroke is
+  unchanged, and so is the light theme. The same token backs the History day bars, which gain the same lift.
+- Checked on the iPhone at 192.168.29.209:8141 (Timer at rest).
