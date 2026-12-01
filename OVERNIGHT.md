@@ -1131,3 +1131,10 @@ month and time-of-day charts), Timer and Settings (stepper).
 - Sessions under a minute (or that start and end on the same shown time) now show their start time alone
   (static/js/history.js formatRange). Longer sessions keep the range.
 - Checked on the iPhone at 192.168.29.209:8141/settings/history: the 10s Focus row reads "11:48 PM".
+
+## design/consistency-dash-when-empty
+- With no focus yet, the Dashboard's Consistency tile read "0/wk" while the Avg / active day tile beside it
+  read "—" for the same emptiness.
+- Consistency now reads "—" too until there is an active day; its note ("No focus yet in 2026") is unchanged
+  (static/js/dashboard.js). With active days it is the same as before.
+- Checked on the iPhone at 192.168.29.209:8141 with a fresh, empty data folder.

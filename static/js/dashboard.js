@@ -205,7 +205,8 @@
     // show the days themselves until there's a week to go on.
     const elapsed = Number(s.days_elapsed || 0);
     const early = !none && elapsed < 7;
-    setText("consistencyRate", early ? `${s.active_days} of ${elapsed}` : formatDayRate(s.consistency_days_per_week));
+    // No active day: "—", as the Avg / active day tile beside it, not a rate of "0/wk".
+    setText("consistencyRate", none ? "—" : early ? `${s.active_days} of ${elapsed}` : formatDayRate(s.consistency_days_per_week));
     setText("consistencyNote", none ? (secondsOnly ? `No day of focus yet in ${year}` : `No focus yet in ${year}`) : early ? "days so far" : `${s.active_days} of ${elapsed} days`);
     const welcome = byId("dashWelcome");
     if (welcome) welcome.classList.toggle("hidden", !(none && Number(year) === new Date().getFullYear()));
