@@ -1711,6 +1711,12 @@
     const button = document.getElementById("levelButton");
     if (!menu || !button) return;
     menu.innerHTML = "";
+    // What "24 / 6 / 12 min" means, once above the list: the three bare numbers read as a code.
+    const legend = document.createElement("div");
+    legend.className = "level-legend";
+    legend.setAttribute("aria-hidden", "true");
+    legend.textContent = "Focus / short rest / long rest";
+    menu.appendChild(legend);
     state.presets.forEach((p) => {
       const option = document.createElement("button");
       option.type = "button";
@@ -1722,7 +1728,7 @@
           <span class="level-name">${escapeHtml(p.name)}</span>
           <span class="level-sub">${escapeHtml(p.subtitle || (p.kind === "custom" ? "Custom" : ""))}</span>
         </span>
-        <span class="level-meta">${p.work_min} / ${p.short_rest_min} / ${p.long_rest_min} min</span>
+        <span class="level-meta" aria-label="${p.work_min} min focus, ${p.short_rest_min} min short rest, ${p.long_rest_min} min long rest">${p.work_min} / ${p.short_rest_min} / ${p.long_rest_min} min</span>
       `;
       option.addEventListener("click", () => selectPreset(p.id, true));
       menu.appendChild(option);

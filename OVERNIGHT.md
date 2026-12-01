@@ -1152,3 +1152,11 @@ month and time-of-day charts), Timer and Settings (stepper).
 - The dark --ring-track is now 10% white (static/css/app.css). Still quiet; the gold progress stroke is
   unchanged, and so is the light theme. The same token backs the History day bars, which gain the same lift.
 - Checked on the iPhone at 192.168.29.209:8141 (Timer at rest).
+
+## design/level-menu-legend
+- The Rhythm level picker listed each level with three bare numbers ("24 / 6 / 12 min") and nothing said what
+  they were.
+- A small right-aligned legend now heads the list, "Focus / short rest / long rest" (the Settings field names),
+  above the numbers it explains; each row's numbers also carry a spoken label for screen readers
+  (static/js/app.js renderLevelSelect, static/css/app.css .level-legend).
+- Checked on the iPhone at 192.168.29.209:8141 with the menu open.
