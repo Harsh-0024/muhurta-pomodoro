@@ -6554,13 +6554,19 @@ body[data-theme="light"] .toggle input:not(:checked) + .toggle-ui {
 }
 
 /* An empty Weekday, Month or Time-of-day chart: the full-height grey tracks looked like bars of
-   data. Until there is focus to show they fade back, with "No focus yet" across them. */
+   data. Until there is focus to show they fade back, with "No focus yet" across them, on a
+   small pill of its own: bare, the tracks ran through the words. */
 .bar-chart.is-empty .bar-tracks::after {
   content: "No focus yet";
   position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--menu-bg-strong);
+  white-space: nowrap;
   font-size: 0.8rem;
   color: var(--muted, #888);
   pointer-events: none;
