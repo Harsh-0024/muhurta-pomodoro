@@ -120,7 +120,8 @@
     const rest = p.total_rest_min || 3 * p.short_rest_min + p.long_rest_min;
     const total = p.cycle_min || work + rest;
     const ratio = p.focus_ratio_pct != null ? Number(p.focus_ratio_pct) : (100 * work) / total;
-    return { work, rest, total, ratio: Math.round(ratio * 10) / 10 };
+    // A whole percent: "76.2%" was more precision than a choice between levels needs.
+    return { work, rest, total, ratio: Math.round(ratio) };
   }
 
   /* ---------- saving ---------- */
@@ -472,7 +473,7 @@
           <span><strong>${p.short_rest_min}</strong><small>short</small></span>
           <span><strong>${p.long_rest_min}</strong><small>long</small></span>
           <span><strong>${formatMinutes(c.total)}</strong><small>cycle</small></span>
-          <span><strong>${c.ratio}%</strong><small>focus</small></span>
+          <span><strong>${c.ratio}%</strong><small>in focus</small></span>
         </span>
       `;
       btn.addEventListener("click", () => {
@@ -584,7 +585,7 @@
             <span><b>${p.short_rest_min}</b> short</span>
             <span><b>${p.long_rest_min}</b> long</span>
             <span><b>${formatMinutes(c.total)}</b> cycle</span>
-            <span><b>${c.ratio}%</b> focus</span>
+            <span><b>${c.ratio}%</b> in focus</span>
           </div>
         </div>
         <div class="custom-actions">

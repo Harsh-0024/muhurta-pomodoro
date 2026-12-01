@@ -1168,3 +1168,7 @@ month and time-of-day charts), Timer and Settings (stepper).
 ## fix/hide-notifications-when-unsupported
 - What: in plain iPhone Safari the phone Settings list still offered Notifications, and opening it showed only "This browser can't show notifications". The list already hid it in the app when the phone can't notify; it now also hides it in a browser with no notifications at all. The iPhone Home Screen app (which has them) and Android still list it.
 - Checked on the iPhone (Safari: Settings list without Notifications). JS and Python tests pass.
+
+## design/level-focus-share-label
+- What: in Settings' level picker and on each Combination, two tiles both said "focus": "24 focus" (minutes) and "76.2% focus" (the cycle's share in focus). The share now reads "76% in focus", a whole percent (the decimal was more precision than choosing a level needs; the sentences that mention it round too).
+- Checked on the iPhone (Settings > Rhythm, Default level picker). JS and Python tests pass.
