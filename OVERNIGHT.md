@@ -1201,3 +1201,7 @@ month and time-of-day charts), Timer and Settings (stepper).
 ## design/rhythm-stats-wait-for-start
 - What: Rhythm's live row stays out of sight before the first block, as Flow's does.
 - Checked on the iPhone: idle, running, then reset. Tests pass, diff check and marker grep clean.
+
+## fix/heatmap-seconds-not-a-day
+- What: the Yearly consistency grid coloured a day green for a few seconds of focus, beside "0 days" streak and "No active day yet". It now uses the server's rule (db.py ACTIVE_DAY_MIN = 1 minute), so a day under a minute stays empty.
+- Checked on the iPhone (today's square: ring only). Tests pass, diff check and marker grep clean.

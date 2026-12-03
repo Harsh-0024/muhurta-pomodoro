@@ -138,7 +138,9 @@
 
   function levelFor(day, goal) {
     const minutes = Number(day.focus_minutes || 0);
-    if (minutes <= 0) return 0;
+    // Under a minute isn't an active day (db.py ACTIVE_DAY_MIN): a green square for a few seconds sat
+    // beside "0 days" streak and "No active day yet".
+    if (minutes < 1) return 0;
     if (minutes >= goal) return 4;
     if (minutes >= goal * 0.66) return 3;
     if (minutes >= goal * 0.33) return 2;
