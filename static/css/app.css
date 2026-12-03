@@ -6612,3 +6612,7 @@ body[data-theme="light"] .toggle input:not(:checked) + .toggle-ui {
 .bell-curve-threshold {
   padding: 1.75rem 0 1.5rem;
 }
+
+/* Flow before Start: the live numbers keep their place but stay out of sight until there is something to count. */
+.session-live { transition: opacity 0.4s ease, visibility 0.4s; }
+.session-live.is-waiting { opacity: 0; visibility: hidden; }

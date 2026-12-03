@@ -227,6 +227,9 @@
     if (focusedEl) focusedEl.textContent = formatDuration(focused);
     if (elapsedEl) elapsedEl.textContent = formatDuration(elapsed);
     if (productivityEl) productivityEl.textContent = pct == null ? "—" : `${pct.toFixed(1).replace(/\.0$/, "")}%`;
+    // Before a session starts, "0:00 focused · 0:00 elapsed · —" only repeats the ring's 00:00. The row keeps
+    // its place (nothing jumps on Start) and fades in once there is something to count.
+    document.querySelector(".session-live")?.classList.toggle("is-waiting", state.mode === "idle" && elapsed === 0);
   }
 
   function renderTimer() {

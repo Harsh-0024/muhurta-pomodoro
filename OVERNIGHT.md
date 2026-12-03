@@ -1193,3 +1193,7 @@ month and time-of-day charts), Timer and Settings (stepper).
 ## design/history-empty-no-tabs
 - What: with nothing logged, History (Mend the record) still showed the "By day / Unusually long" switch above "Nothing logged yet", a choice between two empty lists. The switch now hides until there is a session to show, and comes back as soon as one exists (static/js/history.js).
 - Checked on the iPhone (History, empty). JS and Python tests pass, diff check and marker grep clean.
+
+## design/flow-stats-wait-for-start
+- What: before a Flow session starts, the row above the ring read "0:00 focused · 0:00 elapsed · — productivity", three empty numbers repeating the ring's own 00:00. The row now stays out of sight until Start, keeping its place so nothing jumps, and fades in once there is something to count (static/js/flow.js, static/css/app.css).
+- Checked on the iPhone (Flow idle, then running). JS and Python tests pass, diff check and marker grep clean.
