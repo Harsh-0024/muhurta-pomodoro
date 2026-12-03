@@ -440,7 +440,8 @@
 
   function presetSummary(p) {
     const c = cycleOf(p);
-    return `${p.work_min} · ${p.short_rest_min} · ${p.long_rest_min} min · ${formatMinutes(c.total)} cycle`;
+    // "24 · 6 · 12 min" never said which number was focus: name them, as the cycle line below does.
+    return `${p.work_min}m focus · ${p.short_rest_min}m / ${p.long_rest_min}m rest · ${formatMinutes(c.total)} cycle`;
   }
 
   function renderPicker() {
