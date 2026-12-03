@@ -1225,3 +1225,7 @@ month and time-of-day charts), Timer and Settings (stepper).
 ## improve/history-intro-covers-page
 - What: Settings › History's intro line only spoke of fixing or adding sessions, repeating the first card, while the page also holds Save a backup and Restore a backup. It now ends "…or keep a backup of everything.", so the intro covers the whole page.
 - Checked on the iPhone after restarting the preview server (Flask caches templates). JS tests 18 pass, Python tests ALL PASSED, diff check and marker grep clean.
+
+## improve/level-line-says-focus-and-rest
+- What: Settings › Rhythm's Default level showed "24 · 6 · 12 min · 2h 6m cycle" under the level's name, which never said which number was focus and which was rest. It now reads "24m focus · 6m / 12m rest · 2h 6m cycle", in the words the cycle line elsewhere in Settings uses. Still one line on the iPhone.
+- Checked on the iPhone. JS tests 18 pass, Python tests ALL PASSED, diff check and marker grep clean.
