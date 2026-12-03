@@ -375,6 +375,11 @@ body.is-mobile .focus-quote {
   margin-top: 0;
 }
 
+/* Under the Today line the quote keeps a gap: at 0 its first line sat about 12px under the bar. */
+body.is-mobile .today-line + .focus-quote {
+  margin-top: 1.4rem;
+}
+
 body.is-mobile .focus-quote blockquote {
   font-size: 1rem;
   line-height: 1.45;
