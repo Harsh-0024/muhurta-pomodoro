@@ -1245,3 +1245,7 @@ month and time-of-day charts), Timer and Settings (stepper).
 ## design/hour-labels-centred
 - What: on Dashboard → By time of day, each hour label ("3 AM", "12 PM"…) is wider than its thin bar, so it overflowed to the right of the bar it names: "3 PM" sat closer to the 4 PM bar. The labels are now centred under their bars; "12 AM" still starts on the chart's left edge so it doesn't hang past it.
 - Checked on the iPhone (dark). Phone checks now use http://10.173.255.199:8141/ (the Mac's address changed). JS 18 pass, Python ALL PASSED, diff check and marker grep clean.
+
+## design/quote-breathes-under-today
+- What: on the phone's Flow (and Timer) screen, the quote's first line sat about 12px under the "Today 0m of 2h" bar. app.css gives the quote a gap after the Today line, but a phone rule (`body.is-mobile .focus-quote { margin-top: 0 }`) overrode it. On phones the quote now keeps a 1.4rem gap under the Today line; with no Today line it is unchanged.
+- Checked on the iPhone (Flow, dark): clear gap, quote and author still above the tab bar. JS 18 pass, Python ALL PASSED, diff check and marker grep clean.
