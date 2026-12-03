@@ -1213,3 +1213,7 @@ month and time-of-day charts), Timer and Settings (stepper).
 ## fix/goal-ring-no-dot-at-0m
 - What: with only seconds of focus today, the Dashboard's Today ring said "0m" but its round line cap drew a green dot at the top, as if progress had started. The fill now shows once the ring counts a whole minute, so a 0m ring is a plain track.
 - Checked on the iPhone. JS tests 18 pass, Python tests all pass, diff check and marker grep clean.
+
+## design/sound-intro-play-stays-with-press
+- What: on a phone the Sound page's intro broke as "…Press / ▶ to hear one.", so the play sign started the second line on its own. Non-breaking spaces keep "Press ▶ to" together.
+- Checked on the iPhone (the preview server had to be restarted: Flask caches templates outside debug mode). JS tests 18 pass, Python tests all pass, diff check and marker grep clean.
