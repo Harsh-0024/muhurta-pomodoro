@@ -1233,3 +1233,7 @@ month and time-of-day charts), Timer and Settings (stepper).
 ## improve/rhythm-profile-says-it-once
 - What: on the Dashboard, before enough sessions, Rhythm profile showed "0 / 15" over "15 more sessions to reveal your rhythm": the line said the count over again. Before the first session it now says what the 15 is for, "Your rhythm shows after 15 focus sessions"; from the first session on it keeps "14 more sessions to reveal your rhythm", which adds something the count doesn't.
 - Checked on the iPhone (dark). Also checked and left alone: the Today ring read "0m" beside "<1m" for 2026 and the last 7 days, but those seconds were logged on Dec 3, so today's 0m is right. JS 18 pass, Python ALL PASSED, diff check and marker grep clean.
+
+## improve/history-row-names-backup
+- What: on the phone's Settings list, the History row read "Fix or add past sessions", but that page also holds Save a backup and Restore a backup (its intro says so, and Delete account points there: "History → Save a backup"). Someone looking for a backup had no row naming it. The row now reads "Fix or add past sessions, backups".
+- Checked on the iPhone (dark): one line, same as the other rows. Also looked at Flow, Timer and Rhythm and left them: the Timer's minute picks are centred (an unseen "min" twin balances the visible one), and Rhythm's paused 9-second session from Dec 3 is the known by-design case. JS 18 pass, Python ALL PASSED, diff check and marker grep clean.
