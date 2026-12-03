@@ -1229,3 +1229,7 @@ month and time-of-day charts), Timer and Settings (stepper).
 ## improve/level-line-says-focus-and-rest
 - What: Settings › Rhythm's Default level showed "24 · 6 · 12 min · 2h 6m cycle" under the level's name, which never said which number was focus and which was rest. It now reads "24m focus · 6m / 12m rest · 2h 6m cycle", in the words the cycle line elsewhere in Settings uses. Still one line on the iPhone.
 - Checked on the iPhone. JS tests 18 pass, Python tests ALL PASSED, diff check and marker grep clean.
+
+## improve/rhythm-profile-says-it-once
+- What: on the Dashboard, before enough sessions, Rhythm profile showed "0 / 15" over "15 more sessions to reveal your rhythm": the line said the count over again. Before the first session it now says what the 15 is for, "Your rhythm shows after 15 focus sessions"; from the first session on it keeps "14 more sessions to reveal your rhythm", which adds something the count doesn't.
+- Checked on the iPhone (dark). Also checked and left alone: the Today ring read "0m" beside "<1m" for 2026 and the last 7 days, but those seconds were logged on Dec 3, so today's 0m is right. JS 18 pass, Python ALL PASSED, diff check and marker grep clean.

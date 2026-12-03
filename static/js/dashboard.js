@@ -1079,9 +1079,14 @@
       const required = bc.min_required || 15;
       const done = bc.bout_count || 0;
       const remaining = Math.max(0, required - done);
+      // At "0 / 15", "15 more sessions to reveal your rhythm" said the count over again: before the
+      // first session the line says what the 15 is for; after it, how many are left.
+      const line = done === 0
+        ? `Your rhythm shows after ${required} focus sessions`
+        : `${remaining} more session${remaining !== 1 ? "s" : ""} to reveal your rhythm`;
       container.innerHTML = `<div class="bell-curve-threshold">
         <p class="bell-curve-threshold-count">${done} / ${required}</p>
-        <p class="bell-curve-threshold-text">${remaining} more session${remaining !== 1 ? "s" : ""} to reveal your rhythm</p>
+        <p class="bell-curve-threshold-text">${line}</p>
       </div>`;
       if (statsEl) statsEl.innerHTML = "";
       bellLastSize = "";
