@@ -11,11 +11,11 @@
 <div class="settings-layout">
   <nav class="settings-nav" aria-label="Settings sections">
     <a href="#rhythm" class="settings-nav-link is-active">Rhythm</a>
+    <a href="#combinations" class="settings-nav-link">Combinations</a>
     <a href="#timer" class="settings-nav-link">Timer</a>
     <a href="#sound" class="settings-nav-link">Sound</a>
     <a href="#appearance" class="settings-nav-link">Appearance</a>
     <a href="#notifications" class="settings-nav-link">Notifications</a>
-    <a href="#combinations" class="settings-nav-link">Combinations</a>
     <a href="#history" class="settings-nav-link">History</a>
     <a href="#sync" class="settings-nav-link">Account</a>
     <a href="#keyboard" class="settings-nav-link">Keyboard</a>
@@ -71,6 +71,41 @@
           <input type="checkbox" id="setAutoWork" />
           <span class="toggle-ui" aria-hidden="true"></span>
         </label>
+      </div>
+    </section>
+
+    <section class="pref-section" id="combinations" aria-labelledby="combosTitle">
+      <header class="pref-head">
+        <h2 class="card-title" id="combosTitle">Your combinations</h2>
+        <p class="card-lede">Name your own rhythm. A cycle is always four focus blocks, three short rests and one long rest.</p>
+      </header>
+      <div class="pref-group">
+        <form class="preset-form" id="customForm" novalidate>
+          <div class="preset-field preset-field-name">
+            <label class="field-label" for="presetName">Name</label>
+            <input type="text" id="presetName" name="preset_label" class="input" placeholder="Morning deep work" maxlength="80" required autocomplete="off" />
+          </div>
+          <div class="preset-field">
+            <label class="field-label" for="presetWork">Focus</label>
+            <div class="input-unit"><input type="number" id="presetWork" name="work_min" class="input" inputmode="numeric" min="1" max="180" placeholder="25" required /><span>min</span></div>
+          </div>
+          <div class="preset-field">
+            <label class="field-label" for="presetShort">Short rest</label>
+            <div class="input-unit"><input type="number" id="presetShort" name="short_rest_min" class="input" inputmode="numeric" min="1" max="60" placeholder="5" required /><span>min</span></div>
+          </div>
+          <div class="preset-field">
+            <label class="field-label" for="presetLong">Long rest</label>
+            <div class="input-unit"><input type="number" id="presetLong" name="long_rest_min" class="input" inputmode="numeric" min="1" max="120" placeholder="15" required /><span>min</span></div>
+          </div>
+          <div class="preset-form-foot">
+            <p class="preset-preview" id="presetPreview" aria-live="polite">Fill in the durations to see the full cycle.</p>
+            <div class="preset-form-actions">
+              <button type="button" class="btn btn-ghost hidden" id="btnCancelEdit">Cancel</button>
+              <button type="submit" class="btn btn-primary" id="btnSavePreset">Save combination</button>
+            </div>
+          </div>
+        </form>
+        <ul class="custom-list" id="customList"></ul>
       </div>
     </section>
 
@@ -167,41 +202,6 @@
           <p class="pref-status-text" id="notifyStatus"></p>
           <button type="button" class="btn btn-quiet btn-small hidden" id="btnNotifyAction"></button>
         </div>
-      </div>
-    </section>
-
-    <section class="pref-section" id="combinations" aria-labelledby="combosTitle">
-      <header class="pref-head">
-        <h2 class="card-title" id="combosTitle">Your combinations</h2>
-        <p class="card-lede">Name your own rhythm. A cycle is always four focus blocks, three short rests and one long rest.</p>
-      </header>
-      <div class="pref-group">
-        <form class="preset-form" id="customForm" novalidate>
-          <div class="preset-field preset-field-name">
-            <label class="field-label" for="presetName">Name</label>
-            <input type="text" id="presetName" name="preset_label" class="input" placeholder="Morning deep work" maxlength="80" required autocomplete="off" />
-          </div>
-          <div class="preset-field">
-            <label class="field-label" for="presetWork">Focus</label>
-            <div class="input-unit"><input type="number" id="presetWork" name="work_min" class="input" inputmode="numeric" min="1" max="180" placeholder="25" required /><span>min</span></div>
-          </div>
-          <div class="preset-field">
-            <label class="field-label" for="presetShort">Short rest</label>
-            <div class="input-unit"><input type="number" id="presetShort" name="short_rest_min" class="input" inputmode="numeric" min="1" max="60" placeholder="5" required /><span>min</span></div>
-          </div>
-          <div class="preset-field">
-            <label class="field-label" for="presetLong">Long rest</label>
-            <div class="input-unit"><input type="number" id="presetLong" name="long_rest_min" class="input" inputmode="numeric" min="1" max="120" placeholder="15" required /><span>min</span></div>
-          </div>
-          <div class="preset-form-foot">
-            <p class="preset-preview" id="presetPreview" aria-live="polite">Fill in the durations to see the full cycle.</p>
-            <div class="preset-form-actions">
-              <button type="button" class="btn btn-ghost hidden" id="btnCancelEdit">Cancel</button>
-              <button type="submit" class="btn btn-primary" id="btnSavePreset">Save combination</button>
-            </div>
-          </div>
-        </form>
-        <ul class="custom-list" id="customList"></ul>
       </div>
     </section>
 

@@ -1185,3 +1185,7 @@ month and time-of-day charts), Timer and Settings (stepper).
 ## design/phone-level-name-shows
 - What: on the phone, Rhythm's level picker in the top bar was a bare arrow in a circle; the level's name ("Sparsha") never showed, so nothing said what the button was for. A narrow-screen rule sizes each top-bar item to a third of the row of page tabs; on a phone that row holds only the level button, so it shrank to a third of itself. Phones now let it size to its name: "Sparsha ⌄" beside "Muhurta · Pomodoro" (static/css/mobile.css).
 - Checked on the iPhone (Rhythm). Tests: JS 18 pass, Python all pass; diff check and marker grep clean.
+
+## design/settings-combinations-after-rhythm
+- What: Settings listed Combinations ("Your own focus and rest lengths") fifth, after Timer, Sound and Appearance, though it makes the levels you pick on Rhythm. It now comes right after Rhythm, in the list on the phone and the side list and page order on a computer (templates/settings.html; the sections only moved).
+- Checked on the iPhone (Settings). Tests: JS 18 pass, Python all pass; diff check and marker grep clean.
