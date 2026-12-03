@@ -845,3 +845,8 @@ body.is-mobile .history-back::after {
   position: absolute;
   inset: -0.8rem -0.4rem;
 }
+
+/* Narrow screens size each top-bar item to a third of the row of page tabs; on a phone the row
+   holds only the level, so it shrank to a third of itself: the arrow, with no name. */
+body.is-mobile .topnav > .nav-level { flex: 0 1 auto; }
+body.is-mobile .topnav .nav-level-button { width: auto; padding: 0 0.85rem; }

@@ -1181,3 +1181,7 @@ month and time-of-day charts), Timer and Settings (stepper).
 - Dashboard "Last 7 days": an empty week now says "No focus yet." instead of "0m of focus.", matching
   the "No focus yet" wording used elsewhere on the page. Weeks with focus are unchanged.
 - Checks: git diff --check clean, no conflict markers, JS tests 18 pass, Python tests all pass.
+
+## design/phone-level-name-shows
+- What: on the phone, Rhythm's level picker in the top bar was a bare arrow in a circle; the level's name ("Sparsha") never showed, so nothing said what the button was for. A narrow-screen rule sizes each top-bar item to a third of the row of page tabs; on a phone that row holds only the level button, so it shrank to a third of itself. Phones now let it size to its name: "Sparsha ⌄" beside "Muhurta · Pomodoro" (static/css/mobile.css).
+- Checked on the iPhone (Rhythm). Tests: JS 18 pass, Python all pass; diff check and marker grep clean.
