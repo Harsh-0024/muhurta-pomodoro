@@ -1237,3 +1237,7 @@ month and time-of-day charts), Timer and Settings (stepper).
 ## improve/history-row-names-backup
 - What: on the phone's Settings list, the History row read "Fix or add past sessions", but that page also holds Save a backup and Restore a backup (its intro says so, and Delete account points there: "History → Save a backup"). Someone looking for a backup had no row naming it. The row now reads "Fix or add past sessions, backups".
 - Checked on the iPhone (dark): one line, same as the other rows. Also looked at Flow, Timer and Rhythm and left them: the Timer's minute picks are centred (an unseen "min" twin balances the visible one), and Rhythm's paused 9-second session from Dec 3 is the known by-design case. JS 18 pass, Python ALL PASSED, diff check and marker grep clean.
+
+## improve/history-row-says-it-once
+- What: on Settings → History, the section intro already says "add one the timer missed", and the "Edit or add sessions" title says it again; the hint under that title said it a third time. The hint now reads "Change when a session started and ended or how long it lasted. The dashboard updates straight away." The warning about unusually long sessions still replaces it when it applies (settings.js only overwrites it then).
+- Checked on the iPhone (dark) after restarting the server: hint is two lines instead of three. JS 18 pass, Python ALL PASSED, diff check and marker grep clean.
