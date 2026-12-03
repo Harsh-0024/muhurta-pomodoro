@@ -1176,3 +1176,8 @@ month and time-of-day charts), Timer and Settings (stepper).
 ## design/focus-share-wording
 - What: Combinations' example sentence and the live line under the fields still said "77% focus" after the tiles became "76% in focus". Both now say "in focus", so the share reads the same everywhere.
 - Checked on the iPhone (Combinations: "one cycle is 2h 10m, 77% in focus"). JS and Python tests pass.
+
+## design/empty-week-wording
+- Dashboard "Last 7 days": an empty week now says "No focus yet." instead of "0m of focus.", matching
+  the "No focus yet" wording used elsewhere on the page. Weeks with focus are unchanged.
+- Checks: git diff --check clean, no conflict markers, JS tests 18 pass, Python tests all pass.

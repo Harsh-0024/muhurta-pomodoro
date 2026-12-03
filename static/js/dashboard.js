@@ -689,7 +689,8 @@
     const total = sum(last7);
     const diff = Math.round(total) - Math.round(sum(before));
     const met = last7.filter((d) => goal > 0 && Number(d.focus_minutes || 0) >= goal).length;
-    const parts = [`${formatMinutes(total)} of focus`];
+    // An empty week reads "No focus yet.", not a bare "0m of focus.".
+    const parts = [total > 0 ? `${formatMinutes(total)} of focus` : "No focus yet"];
     // Only compare with a week you were using the app in: before your first logged day, "25m more
     // than the 7 days before" is just this week's total said twice.
     const firstDay = data.range?.calc_start || "";
