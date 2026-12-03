@@ -666,7 +666,9 @@
     const ratio = goal > 0 ? clamp(todayMinutes / goal, 0, 1) : todayMinutes > 0 ? 1 : 0;
     if (fill) {
       fill.setAttribute("stroke-dasharray", `${(ratio * 100).toFixed(2)} 100`);
-      fill.style.opacity = ratio > 0 ? "1" : "0"; // a round cap would leave a dot at zero
+      // A round cap leaves a dot even for a few seconds' focus, under a ring that reads "0m":
+      // the fill shows once the ring counts a whole minute.
+      fill.style.opacity = ratio > 0 && todayShown >= 1 ? "1" : "0";
     }
     const ring = byId("goalRing");
     if (ring) ring.classList.toggle("is-met", goal > 0 && todayMinutes >= goal);
