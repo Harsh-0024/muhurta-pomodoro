@@ -2087,10 +2087,12 @@ body.mode-cumulative .phase-label {
   cursor: default;
 }
 
+/* A tiny screen in each theme's colours. As circles they read as radio buttons: the hollow dark one
+   looked unpicked and the white light one looked picked, whatever was chosen. */
 .theme-swatch {
-  width: 0.8rem;
-  height: 0.8rem;
-  border-radius: 50%;
+  width: 1rem;
+  height: 0.72rem;
+  border-radius: 3px;
   border: 1px solid rgba(128, 118, 100, 0.55);
   flex-shrink: 0;
 }

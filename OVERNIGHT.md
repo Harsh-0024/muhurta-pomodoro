@@ -1205,3 +1205,7 @@ month and time-of-day charts), Timer and Settings (stepper).
 ## fix/heatmap-seconds-not-a-day
 - What: the Yearly consistency grid coloured a day green for a few seconds of focus, beside "0 days" streak and "No active day yet". It now uses the server's rule (db.py ACTIVE_DAY_MIN = 1 minute), so a day under a minute stays empty.
 - Checked on the iPhone (today's square: ring only). Tests pass, diff check and marker grep clean.
+
+## design/theme-swatches-not-radios
+- What: Settings → Appearance showed each theme as a small circle: the hollow dark one looked like an unticked radio button and the white light one like a ticked one, whichever theme was picked. They are now tiny rounded screens in each theme's colours.
+- Checked on the iPhone. Tests pass, diff check and marker grep clean.
