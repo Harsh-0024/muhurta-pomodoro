@@ -13,7 +13,8 @@
     appearance: "Dark, light or System (follows the phone)",
     notifications: "Alerts when a block ends",
     combinations: "Your own focus and rest lengths",
-    history: "Fix or add past sessions",
+    // The page keeps the backup too (Save a backup, Restore a backup): say so, or it is hard to find.
+    history: "Fix or add past sessions, backups",
     sync: "Sign-in, profile, sync",
     feedback: "Tell the maker what you think",
     about: "Version, updates, restore defaults",
