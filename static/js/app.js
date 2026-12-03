@@ -632,7 +632,13 @@
     const poolEl = document.getElementById("poolDisplay");
     const workEl = document.getElementById("workDisplay");
     const prodEl = document.getElementById("productivityDisplay");
-    if (poolEl) poolEl.textContent = formatPool(state.session.poolSec);
+    if (poolEl) {
+      poolEl.textContent = formatPool(state.session.poolSec);
+      // As on Flow: before the first block, "0:00 rest pool · 0:00 work done · —" only repeats the
+      // ring. The row keeps its place and fades in once the session starts.
+      const waiting = !state.session.active && state.mode === "idle" && !state.session.poolSec && !liveWorkSec();
+      poolEl.closest(".session-live")?.classList.toggle("is-waiting", waiting);
+    }
     if (workEl) workEl.textContent = formatPool(liveWorkSec());
     if (prodEl) {
       const p = productivityPct();
