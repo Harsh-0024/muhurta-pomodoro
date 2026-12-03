@@ -758,12 +758,15 @@
       };
     });
     const bestWeekday = weekdayBars.reduce((best, b) => (b.minutes > best.minutes ? b : best), weekdayBars[0]);
-    weekdayBars.forEach((b) => { b.current = b === bestWeekday && b.minutes > 0; });
+    // One good Tuesday isn't "your strongest day": name one once every weekday has come round twice.
+    // ...and once there are a few real days of focus: seconds on one Thursday named it before.
+    const strongestKnown = bestWeekday.minutes > 0 && days.length >= 14 && days.filter((d) => Number(d.focus_minutes || 0) >= 1).length >= 3;
+    // The bar lights up only when the line above names it: a bold Thursday under "your strongest
+    // day shows after a few days of focus" picked a winner the text said there wasn't yet.
+    weekdayBars.forEach((b) => { b.current = strongestKnown && b === bestWeekday; });
     setText(
       "weekdaySubtitle",
-      // One good Tuesday isn't "your strongest day": name one once every weekday has come round twice.
-      // ...and once there are a few real days of focus: seconds on one Thursday named it before.
-      bestWeekday.minutes > 0 && days.length >= 14 && days.filter((d) => Number(d.focus_minutes || 0) >= 1).length >= 3
+      strongestKnown
         ? `Average focus per day in ${year}. ${bestWeekday.long} is your strongest day.`
         : bestWeekday.minutes > 0
           ? `Average focus per day in ${year}. Your strongest day shows after a few days of focus.`
