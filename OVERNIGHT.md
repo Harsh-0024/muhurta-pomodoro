@@ -1241,3 +1241,7 @@ month and time-of-day charts), Timer and Settings (stepper).
 ## improve/history-row-says-it-once
 - What: on Settings → History, the section intro already says "add one the timer missed", and the "Edit or add sessions" title says it again; the hint under that title said it a third time. The hint now reads "Change when a session started and ended or how long it lasted. The dashboard updates straight away." The warning about unusually long sessions still replaces it when it applies (settings.js only overwrites it then).
 - Checked on the iPhone (dark) after restarting the server: hint is two lines instead of three. JS 18 pass, Python ALL PASSED, diff check and marker grep clean.
+
+## design/hour-labels-centred
+- What: on Dashboard → By time of day, each hour label ("3 AM", "12 PM"…) is wider than its thin bar, so it overflowed to the right of the bar it names: "3 PM" sat closer to the 4 PM bar. The labels are now centred under their bars; "12 AM" still starts on the chart's left edge so it doesn't hang past it.
+- Checked on the iPhone (dark). Phone checks now use http://10.173.255.199:8141/ (the Mac's address changed). JS 18 pass, Python ALL PASSED, diff check and marker grep clean.

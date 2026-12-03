@@ -6323,6 +6323,10 @@ body[data-theme="light"] .admin-feedback-kind[data-kind="dislike"] { color: #a33
 .bar-chart-hours .bar-tracks { height: 5.5rem; }
 .bar-chart-hours .bar-values span,
 .bar-chart-hours .bar-labels span { overflow: visible; }
+/* "3 PM" is wider than its bar: centre it under the bar (it spilled to the right of it), and keep
+   "12 AM" starting on the chart's left edge. */
+.bar-chart-hours .bar-labels span { display: flex; justify-content: center; }
+.bar-chart-hours .bar-labels span:first-child { justify-content: flex-start; }
 
 /* Today's focus under the clock (today.js) */
 .today-line {
