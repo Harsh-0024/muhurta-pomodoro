@@ -1221,3 +1221,7 @@ month and time-of-day charts), Timer and Settings (stepper).
 ## fix/weekday-highlight-waits-like-its-text
 - What: Dashboard's By weekday lit up Thursday (bold label, bright value) from a few seconds of focus, right under "Your strongest day shows after a few days of focus." The bar now lights up only when the line names a strongest day (the same test: two weeks of days, three with a real minute); its "<1m" value still shows, as data.
 - Checked on the iPhone. JS tests 18 pass, Python tests all pass, diff check and marker grep clean.
+
+## improve/history-intro-covers-page
+- What: Settings › History's intro line only spoke of fixing or adding sessions, repeating the first card, while the page also holds Save a backup and Restore a backup. It now ends "…or keep a backup of everything.", so the intro covers the whole page.
+- Checked on the iPhone after restarting the preview server (Flask caches templates). JS tests 18 pass, Python tests ALL PASSED, diff check and marker grep clean.
