@@ -403,6 +403,9 @@
     if (!list) return;
     list.innerHTML = view === "long" ? renderLong() : renderRecent();
     $("btnEarlier")?.classList.toggle("hidden", view !== "recent" || !hasEarlier());
+    // With nothing logged at all, "By day / Unusually long" has nothing to switch between.
+    const nothing = !recent.length && !longList.length && !hasEarlier();
+    $("historyTabs")?.classList.toggle("hidden", nothing && view === "recent");
     const hint = $("longHint");
     if (hint) {
       hint.textContent = `Sessions over ${formatDuration(longThresholdSec)}. Most are a timer left running; trim them to the time you actually worked.`;

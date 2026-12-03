@@ -1189,3 +1189,7 @@ month and time-of-day charts), Timer and Settings (stepper).
 ## design/settings-combinations-after-rhythm
 - What: Settings listed Combinations ("Your own focus and rest lengths") fifth, after Timer, Sound and Appearance, though it makes the levels you pick on Rhythm. It now comes right after Rhythm, in the list on the phone and the side list and page order on a computer (templates/settings.html; the sections only moved).
 - Checked on the iPhone (Settings). Tests: JS 18 pass, Python all pass; diff check and marker grep clean.
+
+## design/history-empty-no-tabs
+- What: with nothing logged, History (Mend the record) still showed the "By day / Unusually long" switch above "Nothing logged yet", a choice between two empty lists. The switch now hides until there is a session to show, and comes back as soon as one exists (static/js/history.js).
+- Checked on the iPhone (History, empty). JS and Python tests pass, diff check and marker grep clean.
