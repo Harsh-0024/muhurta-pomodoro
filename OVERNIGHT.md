@@ -1217,3 +1217,7 @@ month and time-of-day charts), Timer and Settings (stepper).
 ## design/sound-intro-play-stays-with-press
 - What: on a phone the Sound page's intro broke as "…Press / ▶ to hear one.", so the play sign started the second line on its own. Non-breaking spaces keep "Press ▶ to" together.
 - Checked on the iPhone (the preview server had to be restarted: Flask caches templates outside debug mode). JS tests 18 pass, Python tests all pass, diff check and marker grep clean.
+
+## fix/weekday-highlight-waits-like-its-text
+- What: Dashboard's By weekday lit up Thursday (bold label, bright value) from a few seconds of focus, right under "Your strongest day shows after a few days of focus." The bar now lights up only when the line names a strongest day (the same test: two weeks of days, three with a real minute); its "<1m" value still shows, as data.
+- Checked on the iPhone. JS tests 18 pass, Python tests all pass, diff check and marker grep clean.
