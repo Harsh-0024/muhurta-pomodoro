@@ -1197,3 +1197,7 @@ month and time-of-day charts), Timer and Settings (stepper).
 ## design/flow-stats-wait-for-start
 - What: before a Flow session starts, the row above the ring read "0:00 focused · 0:00 elapsed · — productivity", three empty numbers repeating the ring's own 00:00. The row now stays out of sight until Start, keeping its place so nothing jumps, and fades in once there is something to count (static/js/flow.js, static/css/app.css).
 - Checked on the iPhone (Flow idle, then running). JS and Python tests pass, diff check and marker grep clean.
+
+## design/rhythm-stats-wait-for-start
+- What: Rhythm's live row stays out of sight before the first block, as Flow's does.
+- Checked on the iPhone: idle, running, then reset. Tests pass, diff check and marker grep clean.
