@@ -534,8 +534,10 @@ def activity_for_day(day_iso: str) -> dict:
 
 PRODUCTIVE_KINDS = ("work", "extend", "flow", "timer")
 REST_KINDS = ("rest", "cumulative", "pause")
-# Anything this long is flagged in the history editor: the usual cause is a
-# timer or stopwatch left running on a computer nobody was sitting at.
+# Focus time this long is flagged in the history editor: the usual cause is a
+# timer or stopwatch left running on a computer nobody was sitting at. Rest and
+# pauses are never flagged: a pause left on while you are away for hours is
+# normal, and rest is not counted as work, so it cannot inflate the totals.
 LONG_SEGMENT_SEC = 3 * 60 * 60
 
 _SEGMENT_SELECT = """
@@ -599,7 +601,8 @@ def list_long_segments(min_sec: float = LONG_SEGMENT_SEC, limit: int = 200) -> l
     conn.row_factory = sqlite3.Row
     try:
         rows = conn.execute(
-            f"{_SEGMENT_SELECT} WHERE duration_sec >= ? ORDER BY julianday(started_at) DESC, id DESC LIMIT ?",
+            f"{_SEGMENT_SELECT} WHERE duration_sec >= ? AND productive_sec > 0"
+            " ORDER BY julianday(started_at) DESC, id DESC LIMIT ?",
             (min_sec, limit),
         ).fetchall()
         return [_activity_public(r) for r in rows]
