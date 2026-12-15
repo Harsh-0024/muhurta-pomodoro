@@ -158,7 +158,8 @@
   const startOf = (seg) => Date.parse(seg.started_at);
   const endOf = (seg) => Date.parse(seg.ended_at);
   const kindOf = (seg) => KINDS[seg.kind] || { label: seg.kind, focus: Number(seg.productive_sec) > 0 };
-  const isLong = (seg) => Number(seg.duration_sec) >= longThresholdSec;
+  // only focus time is flagged: a long rest or pause is normal, and it never counts as work
+  const isLong = (seg) => kindOf(seg).focus && Number(seg.duration_sec) >= longThresholdSec;
 
   function readMode() {
     try {
@@ -342,7 +343,7 @@
 
   function renderLong() {
     if (!longList.length) {
-      return emptyState("Nothing looks out of place.", `No session runs longer than ${formatDuration(longThresholdSec)}.`);
+      return emptyState("Nothing looks out of place.", `No focus session runs longer than ${formatDuration(longThresholdSec)}.`);
     }
     return `
       <section class="pref-group history-day">
@@ -363,7 +364,7 @@
     $("btnEarlier")?.classList.toggle("hidden", view !== "recent" || !hasEarlier());
     const hint = $("longHint");
     if (hint) {
-      hint.textContent = `Sessions over ${formatDuration(longThresholdSec)}. Most are a timer left running; trim them to the time you actually worked.`;
+      hint.textContent = `Focus sessions over ${formatDuration(longThresholdSec)}. Rest and pauses are left alone. Most are a timer left running; trim them to the time you actually worked.`;
       hint.classList.toggle("hidden", view !== "long" || !longList.length);
     }
   }
